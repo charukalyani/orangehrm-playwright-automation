@@ -1,14 +1,16 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
-test('Login to OrangeHRM', async ({ page }) => {
+test('Login Test', async ({ page }) => {
 
-  await page.goto('https://opensource-demo.orangehrmlive.com/');
+ const loginPage = new LoginPage(page);
 
-  await page.locator('input[name="username"]').fill('Admin');
+ await loginPage.navigate();
 
-  await page.locator('input[name="password"]').fill('admin123');
+ await loginPage.login(
+    'Admin',
+    'admin123'
+ );
 
-  await page.locator('button[type="submit"]').click();
-
-  await expect(page).toHaveURL(/dashboard/);
+ await expect(page).toHaveURL(/dashboard/);
 });
